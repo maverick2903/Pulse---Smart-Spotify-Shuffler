@@ -1,0 +1,36 @@
+# ── Python ──────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# ── Virtual Environment ────────────
+spot/
+venv/
+.venv/
+env/
+
+# ── Secrets & Credentials ──────────
+.env
+.spotify_cache
+.cache
+config.yaml
+
+# ── Personal Data ───────────────────
+my_spotify_data/
+my_spotify_data_acc/
+my_spotify_data.zip
+my_spotify_data_acc.zip
+
+# ── Generated / Runtime ────────────
+pulse.db
+*.db-journal
+
+# ── IDE / OS ────────────────────────
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store

@@ -1,0 +1,63 @@
+# Pulse — Configuration
+# Copy this file to config.yaml and fill in your values.
+# config.yaml is gitignored — your secrets stay local.
+
+# --- Data Paths ---
+data:
+  extended_history_dir: "./my_spotify_data/Spotify Extended Streaming History"
+  account_data_dir: "./my_spotify_data_acc/Spotify Account Data"
+  database: "./pulse.db"
+
+# --- Spotify API ---
+# Credentials are loaded from .env (CLIENT_ID, CLIENT_SECRET).
+# Only non-secret settings go here.
+spotify:
+  redirect_uri: "http://127.0.0.1:8888/callback"
+  scope: "user-read-playback-state user-modify-playback-state user-read-currently-playing"
+
+# --- Scoring Weights ---
+# These control how tracks are ranked. Tune to taste.
+scoring:
+  completion_rate: 3.0       # Strong positive: tracks you finish
+  log_total_plays: 1.5       # Moderate positive: play count (log-scaled)
+  skip_rate: -2.0            # Strong negative: tracks you skip
+  recency_penalty: -1.0      # Mild negative: avoid repeating recent plays
+  time_of_day_fit: 1.0       # Positive: match track to current time of day
+  random_jitter: 0.5         # Controlled randomness for variety
+
+# --- Anti-Repetition ---
+anti_repetition:
+  artist_window: 3           # No same artist within N songs
+  track_window: 50           # No same track within N songs
+  era_max_consecutive: 3     # Max consecutive songs from same era
+
+# --- Time-of-Day Weighting (toggle) ---
+time_of_day:
+  enabled: false             # Opt-in toggle
+  slots:
+    morning:    { hours: [6,10],  energy_boost: 0.3, mood_boost: 0.2 }
+    afternoon:  { hours: [10,17], energy_boost: 0.0, mood_boost: 0.0 }
+    evening:    { hours: [17,22], energy_boost: -0.1, mood_boost: -0.1 }
+    late_night: { hours: [22,6],  energy_boost: -0.3, mood_boost: -0.2 }
+
+# --- Vibe Presets ---
+presets:
+  night_drive:
+    energy: [0.4, 0.8]
+    mood: [0.2, 0.6]
+    era: null
+  sunday_morning:
+    energy: [0.0, 0.4]
+    mood: [0.5, 1.0]
+    acousticness_min: 0.5
+  throwback:
+    era: ["90s", "00s"]
+  discovery:
+    max_plays: 5
+    sort_by: "least_played"
+
+# --- Sentinel (DJ Mode) ---
+sentinel:
+  poll_interval_seconds: 15
+  inject_threshold_seconds: 30
+  batch_size: 1
